@@ -22,7 +22,8 @@ services:
       XF_DB_DATABASE: ${XF_DB_DATABASE:-xenforo}
       XF_DB_USER: ${XF_DB_USER:-xenforo}
       XF_DB_PASSWORD: ${XF_DB_PASSWORD:?set XF_DB_PASSWORD in .env}
-      XF_TITLE: ${XF_TITLE:-XenForo}
+      # Empty leaves the title to the admin panel; set it to force one.
+      XF_TITLE: ${XF_TITLE:-}
       XF_COOKIE_PREFIX: ${XF_COOKIE_PREFIX:-xf_}
       XF_DEBUG: ${XF_DEBUG:-}
     # The port lives here, not on caddy, because caddy shares THIS service's

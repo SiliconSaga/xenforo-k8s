@@ -129,8 +129,8 @@ spec:
             # it stays out of `kubectl describe pod`, phpinfo() and child envs.
             - name: XF_DB_PASSWORD_FILE
               value: /run/secrets/xenforo/db-password
-            - name: XF_TITLE
-              value: XenForo
+            # No XF_TITLE, XF_EMAIL or XF_CONTACT_EMAIL: unset, those stay in the
+            # admin panel. Set one only to force a value the panel cannot change.
             - name: XF_COOKIE_PREFIX
               value: xf_
             - name: XF_MAIL_ENABLE
