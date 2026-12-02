@@ -14,7 +14,11 @@ spec:
     - name: traefik-gateway
       namespace: kube-system
       sectionName: websecure
+  # The public name, covered by the Gateway's one shared cert via the cluster
+  # identity's tls-domains. forum.cmdbee.org stays as a working back door while
+  # the board URL and DNS move.
   hostnames:
+    - forum.terasology.org
     - forum.cmdbee.org
   rules:
     - backendRefs:
