@@ -29,17 +29,3 @@ patches:
       metadata:
         name: xenforo
       $patch: delete
-
-  - patch: |-
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: xenforo
-      spec:
-        template:
-          spec:
-            containers:
-              - name: php-fpm
-                env:
-                  - name: XF_TITLE
-                    value: SiliconSaga

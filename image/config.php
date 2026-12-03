@@ -91,14 +91,31 @@ $config['enableMail'] = (bool) getenv_docker('XF_MAIL_ENABLE');
 // read-only image layer.
 $config['enableAddOnArchiveInstaller'] = true;
 
+// Options belong to the admin panel and live in the database. An environment
+// variable overrides one only when it is set and non-empty. An unset variable
+// must not override: forcing a default here hid a migrated board's own title
+// and blanked its email addresses, and the panel offers no way to see why.
 $c->extend('options', function ($options)
 {
-	$options['boardTitle'] = getenv_docker('XF_TITLE', 'XenForo');
-	$options['defaultEmailAddress'] = getenv_docker('XF_EMAIL');
-	$options['contactEmailAddress'] = getenv_docker('XF_CONTACT_EMAIL');
+	$fromEnv = [
+		'boardTitle' => 'XF_TITLE',
+		'defaultEmailAddress' => 'XF_EMAIL',
+		'contactEmailAddress' => 'XF_CONTACT_EMAIL',
+	];
+	foreach ($fromEnv AS $option => $name)
+	{
+		$value = getenv_docker($name);
+		if ($value !== '')
+		{
+			$options[$option] = $value;
+		}
+	}
+
 	$options['useFriendlyUrls'] = true;
 
-	if (getenv_docker('XF_MAIL_ENABLE'))
+	// The transport too: without XF_MAIL_HOST, whatever the admin panel holds is
+	// used. XF_MAIL_ENABLE alone only lifts the enableMail kill switch above.
+	if (getenv_docker('XF_MAIL_ENABLE') && getenv_docker('XF_MAIL_HOST') !== '')
 	{
 		$options['emailTransport'] = [
 			'emailTransport' => 'smtp',
