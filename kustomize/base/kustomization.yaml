@@ -34,11 +34,12 @@ resources:
 # This is the multi-arch INDEX digest, not a per-platform one, so amd64 GKE
 # nodes and arm64 k3d dev clusters both resolve correctly from the same pin.
 #
-# Verified before pinning (in-cluster, 2026-11-03): PHP 8.4.27,
-# ca-certificates 20261020-r0, compromised test chain rejected (verify=20).
+# Verified before pinning (in-cluster amd64 probe, 2026-12-03): PHP 8.4.28,
+# ca-certificates 20261020-r0, compromised test chain rejected (verify=20),
+# legitimate chain accepted. Built from 5da4607 (admin-owned options).
 images:
   - name: ghcr.io/siliconsaga/xenforo-k8s
-    digest: sha256:f97e86d5e56828d13a33e9ba51996c3bd674f981d340e1d1bd13f0e5bf529e49
+    digest: sha256:2aa48fe834787d74d882339c4296121fb6c21390b52d8d9915610d6bb4c490ba
 
 labels:
   - pairs:

@@ -6,7 +6,7 @@ A Kustomize-based [XenForo](https://xenforo.com) deployment that runs the **same
 
 ## One core, three flavors
 
-A single Kustomize `base/` (Deployment + Service + metrics Service + Ingress + PVC) is the one source of truth. Each platform extra is an additive Kustomize **component**; overlays compose them. The container images, volumes and probes are the same everywhere — what varies is where the database and its credentials come from, plus a small number of deliberate per-flavor patches (the GitOps overlay sets `XF_TITLE` and swaps the base `Ingress` for an `HTTPRoute`).
+A single Kustomize `base/` (Deployment + Service + metrics Service + Ingress + PVC) is the one source of truth. Each platform extra is an additive Kustomize **component**; overlays compose them. The container images, volumes and probes are the same everywhere — what varies is where the database and its credentials come from, plus a small number of deliberate per-flavor patches (the GitOps overlay swaps the base `Ingress` for an `HTTPRoute`).
 
 | Component | What it adds |
 |---|---|
