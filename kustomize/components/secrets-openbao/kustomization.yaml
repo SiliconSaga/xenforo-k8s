@@ -3,5 +3,10 @@ kind: Component
 
 # Opt-in secrets: resolve `xenforo-secrets` from OpenBAO via ESO.
 # Replaces overlays/plain/secret.yaml (do not include both — same name).
+#
+# Not for the gitops overlay, and not a pending cutover there: with
+# db-dataservice the Mimir operator generates and owns the password, so adding
+# this back gives one credential two sources. Only for a flavor whose database
+# password is human-held (e.g. db-throwaway on a cluster with OpenBao).
 resources:
   - externalsecret.yaml
