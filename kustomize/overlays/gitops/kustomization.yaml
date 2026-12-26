@@ -6,6 +6,7 @@ namespace: xenforo
 resources:
   - ../../base
   - httproute.yaml
+  - probe.yaml
 
 components:
   - ../../components/observability
