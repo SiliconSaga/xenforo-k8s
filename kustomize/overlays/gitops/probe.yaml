@@ -1,0 +1,23 @@
+# Reachability of the public forum, scraped by Heimdall's blackbox exporter.
+# It lives here because the forum's name is the forum's to know: the platform's
+# own domain is not terasology.org.
+#
+# The front page on purpose. Caddy answers /healthz without PHP or the database,
+# so that would read UP through an outage; XenForo's 503 during an upgrade
+# should read DOWN.
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: forum-public
+spec:
+  prober:
+    url: heimdall-blackbox.heimdall.svc:9115
+  module: http_2xx
+  interval: 30s
+  targets:
+    staticConfig:
+      static:
+        - https://forum.terasology.org/
+      labels:
+        watched: "true"
+        service: "Forum"
